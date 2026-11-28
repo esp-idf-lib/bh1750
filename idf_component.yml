@@ -1,11 +1,9 @@
 ---
-version: 1.1.8
+version: 1.1.9
 description: Driver for BH1750 light sensor
 license: BSD-3-Clause
 dependencies:
   esp-idf-lib/i2cdev:
-    version: "*"
-  esp-idf-lib/esp_idf_lib_helpers:
     version: "*"
 maintainers:
   - Ruslan V. Uss (@UncleRus) <unclerus@gmail.com>
