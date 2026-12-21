@@ -134,6 +134,10 @@ esp_err_t bh1750_set_measurement_time(i2c_dev_t *dev, uint8_t time);
 /**
  * @brief Read LUX value from the device.
  *
+ * The raw value is divided by 1.2, which is correct for ::BH1750_RES_LOW and
+ * ::BH1750_RES_HIGH with the default measurement time (69). In
+ * ::BH1750_RES_HIGH2 the real illuminance is half the returned value.
+ *
  * @param dev Pointer to device descriptor
  * @param[out] level read value in lux units
  * @return `ESP_OK` on success

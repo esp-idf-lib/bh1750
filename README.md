@@ -93,6 +93,10 @@ the new time to 69. The driver always applies the factor for the default time.
 - `bh1750_read()` converts the raw value with the fixed factor `10 / 12`
   (1.2 counts per lux), which is correct for the default measurement time of
   69. If `bh1750_set_measurement_time()` was used, scale the result yourself.
+- The same factor is applied in `BH1750_RES_HIGH2`, but in that mode one count
+  is 0.5 / 1.2 lx (datasheet: lux = count / 1.2 / 2), so the value returned by
+  `bh1750_read()` is twice the real illuminance. Divide it by 2 yourself, or use
+  `BH1750_RES_HIGH`.
 - `bh1750_read()` does not wait in one-time mode. Reading too early returns
   the previous or a zero value; the datasheet asks for at least the measurement
   time after `bh1750_setup()`.
@@ -104,7 +108,7 @@ the new time to 69. The driver always applies the factor for the default time.
   the only way to notice a change.
 - Saturation: in `BH1750_RES_LOW` the result saturates around 54612 lx; in
   `BH1750_RES_HIGH` the raw value is 16-bit, so the reported maximum is about
-  54612 lx as well.
+  54612 lx as well. In `BH1750_RES_HIGH2` the real maximum is about 27306 lx.
 
 ## Support
 
